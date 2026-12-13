@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Report pickup · Milton Hospital</title>
+  <link rel="stylesheet" href="/supervisor/assets/desk.css">
+</head>
+<body>
+  <main class="login-screen">
+    <form class="login-card" method="post" action="/report-pickup">
+      <h1>Report pickup</h1>
+      <p>Enter the one-time code issued by Milton Hospital reception.</p>
+      <label for="pickup-code">Pickup code</label>
+      <input id="pickup-code" name="code" type="password" required pattern="[A-Fa-f0-9]{40}" maxlength="40" autocomplete="off" spellcheck="false">
+      <button class="button primary" type="submit">Download report</button>
+      <a href="/">Back to the voice console</a>
+    </form>
+  </main>
+</body>
+</html>

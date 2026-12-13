@@ -1,0 +1,43 @@
+[project]
+name = "clinic-agent"
+version = "0.0.0"
+description = "Inbound appointment-scheduling voice agent (Pipecat). SKELETON — Phase 1+."
+requires-python = ">=3.11"
+
+# NOTE: Dependencies are pinned here for reference but are NOT installed in Phase 0.
+# `uv sync` for this service happens when Phase 1 (the live ASR->LLM->TTS loop) begins.
+dependencies = [
+    # Pipecat with the service extras this project uses.
+    # Deepgram (ASR), Anthropic (LLM, active), Cartesia (TTS), Silero (VAD/turn-taking),
+    # local (PyAudio mic/speaker transport for Phase 1 local dev),
+    # livekit (SIP telephony transport — wired in Phase 5).
+    # `groq` is retained as a DORMANT fallback (see CLAUDE.md): the active LLM is
+    # Anthropic/Claude, but switching back to Groq for a latency benchmark is a
+    # deliberate code change in pipeline.py + eval/run_eval.py, not a runtime flag.
+    "pipecat-ai[deepgram,groq,anthropic,cartesia,silero,local,livekit]>=1.5.0",
+    "python-dotenv>=1.0",
+    "pypdf>=6,<7",
+    "uroman>=1.3.1.1,<2",
+    "httpx>=0.27",          # agent -> scheduling_api HTTP calls (Phase 2)
+    "loguru>=0.7",
+    "opentelemetry-sdk>=1.44.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.44.0",
+]
+
+[project.optional-dependencies]
+# Free-tier local TTS alternative to Cartesia. Wired in a later phase.
+# TODO(Phase 1/4): add Piper TTS support for offline/free testing.
+dev = [
+    "pytest>=8.0",
+    # eval/ runs in this venv and imports scheduling_api's app.db (Phase 9: Postgres)
+    # to reset the scratch database between cases.
+    "psycopg[binary,pool]>=3.2",
+    "pytest-asyncio>=0.24",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clinic_agent"]

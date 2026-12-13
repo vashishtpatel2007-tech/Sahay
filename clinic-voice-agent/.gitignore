@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.uv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Databases (regenerated from seed on startup)
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime observability log (Phase 6) — the agent appends per-turn/call metrics here.
+# It's a runtime artifact, not source; the /metrics endpoint reads it live.
+logs/calls.jsonl
+logs/
+
+# Audio artifacts
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.m4a
+*.aac
+*.opus
+
+# Build / dist
+dist/
+build/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Phase-8 bake-off temp DB
+eval/.bakeoff_clinic.db
+.claude-flow/
