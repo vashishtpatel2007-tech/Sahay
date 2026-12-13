@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action https://nkmrorogbfqtoacsutfj.supabase.co; base-uri 'none'">
+  <title>Report pickup · Milton Hospital</title>
+  <style>
+    :root {color-scheme:light;font-family:system-ui,sans-serif;color:#153136;background:#eef5f3}
+    body {margin:0;padding:2rem 1rem}
+    main {max-width:30rem;margin:8vh auto;padding:clamp(1rem,5vw,2rem);background:white;border:1px solid #c4d7d2;border-radius:1rem}
+    h1 {margin:0;font-size:1.65rem}
+    p {color:#3e575c;line-height:1.55}
+    label {display:block;font-weight:600;margin-top:1.5rem}
+    input,button {box-sizing:border-box;width:100%;font:inherit;border-radius:.5rem;padding:.8rem;margin-top:.5rem}
+    input {border:1px solid #607d80}
+    button {border:0;background:#0b6661;color:white;font-weight:650;cursor:pointer;margin-top:1rem}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Milton Hospital report pickup</h1>
+    <p>Enter the one-time code from your email to download the report. If the code has expired, request a new copy.</p>
+    <form method="post" action="https://nkmrorogbfqtoacsutfj.supabase.co/functions/v1/sahay-voice/public-report-download">
+      <label for="code">Pickup code</label>
+      <input id="code" name="code" type="password" required pattern="[A-Fa-f0-9]{40}" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <button type="submit">Download report</button>
+    </form>
+  </main>
+</body>
+</html>
